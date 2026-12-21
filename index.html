@@ -173,10 +173,21 @@ section{
 
 /* Jätame menüüst liikudes pealkirjad nähtavale */
 
+/* Kerimise asukoht arvutis */
+
 section[id],
 header[id] {
-    scroll-margin-top: 100px;
-}    
+    scroll-margin-top: 70px;
+}
+
+/* Kerimise asukoht telefonis */
+
+@media (max-width: 768px) {
+    section[id],
+    header[id] {
+        scroll-margin-top: 100px;
+    }
+}   
 
 /* Valitud sektsioonide vahekaugused */
 
