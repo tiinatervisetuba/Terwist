@@ -64,6 +64,63 @@ nav a{
     text-decoration:none;
     font-weight:500;
 }
+
+/* Mobiilimenüü nupp */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #60483b;
+    cursor: pointer;
+}
+
+/* Telefoni kujundus */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    header {
+        min-height: 45vh;
+        padding: 20px;
+    }
+
+    .hero-logo {
+        width: 110px;
+        left: 20px;
+        bottom: 20px;
+    }
+
+    #intro {
+        padding-top: 15px;
+    }
+}    
 .hero-logo{
     position:absolute;
     left:40px;
@@ -292,7 +349,15 @@ footer{
 Tiina Tervisetuba | Terwist
 </div>
 
-<ul>
+<button class="menu-toggle"
+        type="button"
+        aria-label="Ava menüü"
+        aria-expanded="false"
+        aria-controls="main-menu">
+    ☰
+</button>    
+
+<ul id="main-menu">
 <li><a href="#avaleht">Avaleht</a></li>
 <li><a href="#teenused">Teenused</a></li>
 <li><a href="#hinnakiri">Hinnakiri</a></li>
@@ -514,6 +579,33 @@ Tiina Tervisetuba | Terwist<br>
 © 2026 Kõik õigused kaitstud
 
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#main-menu");
+
+    if (menuButton && menu) {
+        menuButton.addEventListener("click", function() {
+            const isOpen = menu.classList.toggle("active");
+
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen ? "Sulge menüü" : "Ava menüü"
+            );
+        });
+
+        menu.querySelectorAll("a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                menu.classList.remove("active");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ava menüü");
+            });
+        });
+    }
+});
+</script>    
 
 </body>
 </html>
